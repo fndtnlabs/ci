@@ -23,7 +23,7 @@ version: '3'
 
 includes:
   go:
-    taskfile: https://raw.githubusercontent.com/fndtn-sh/ci/v1.0.0/go.yml
+    taskfile: https://raw.githubusercontent.com/fndtnlabs/ci/v1.0.0/go.yml
     checksum: <sha256 of go.yml>
     flatten: true
 
@@ -33,7 +33,7 @@ tasks:
       - go build ./...
 ```
 
-`curl -fsSL https://raw.githubusercontent.com/fndtn-sh/ci/v1.0.0/go.yml | shasum -a 256` prints the checksum. With it pinned, Task runs the include without asking to trust it, in CI too, and fails if the file changes.
+`curl -fsSL https://raw.githubusercontent.com/fndtnlabs/ci/v1.0.0/go.yml | shasum -a 256` prints the checksum. With it pinned, Task runs the include without asking to trust it, in CI too, and fails if the file changes.
 
 Task downloads `go.yml` on every run; offline, run it with `--offline` to use the cached copy.
 
@@ -46,7 +46,7 @@ linters:
       rules:
         modules:
           allow:
-            - github.com/fndtn-sh/example
+            - github.com/fndtnlabs/example
 ```
 
 Add `/.task/` to `.gitignore`, and mark the generated configuration in `.gitattributes`, so GitHub folds it in pull requests:
