@@ -1,0 +1,17 @@
+AGENTS.md has the same sections everywhere.
+-- AGENTS.md --
+# demo
+
+A library.
+
+## Commands
+
+- Finish only when `task ready` passes.
+
+## Tips
+
+## Testing
+
+- A fix starts with a test that fails without it.
+-- problems --
+AGENTS.md:9: Move `Tips`: the sections are, in this order, Principles, Commands, Architecture, Conventions, Testing, Workflow, References.

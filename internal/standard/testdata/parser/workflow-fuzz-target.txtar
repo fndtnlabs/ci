@@ -1,0 +1,16 @@
+The weekly run fuzzes only what the list names, so it names every target of the parser.
+-- fuzz_test.go --
+package demo_test
+
+func FuzzParse(f *testing.F) {}
+-- internal/scan/fuzz_test.go --
+package scan_test
+
+func FuzzScan(f *testing.F) {}
+
+func FuzzEscapes(f *testing.F) {}
+
+func Fuzzy() bool { return true }
+-- problems --
+.github/workflows/ci.yml:6: List this target in `fuzz`, or the weekly run leaves it out: `{"package": "./internal/scan", "target": "FuzzScan"}`.
+.github/workflows/ci.yml:6: List this target in `fuzz`, or the weekly run leaves it out: `{"package": "./internal/scan", "target": "FuzzEscapes"}`.

@@ -1,0 +1,7 @@
+A library promises to work on two releases, so CI tests both.
+-- .github/workflows/ci.yml --
+jobs:
+  go:
+    uses: fndtnlabs/ci/.github/workflows/go.yml@v1.6.0
+-- problems --
+.github/workflows/ci.yml: Pass `library: true` to the shared workflow, which then tests a library on the current Go release too.

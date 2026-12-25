@@ -1,0 +1,8 @@
+A program runs on the current Go release and pins the toolchain that builds it.
+-- go.mod --
+module github.com/fndtnlabs/demo
+
+go 1.26.0
+-- problems --
+go.mod: A repository with a program says `go 1.27.0`.
+go.mod: Add a `toolchain` line with the Go release that builds the program.

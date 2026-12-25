@@ -1,0 +1,6 @@
+The tasks are the shared ones.
+-- Taskfile.yml --
+tasks:
+  ready: go test ./...
+-- problems --
+Taskfile.yml: Include the shared tasks of a release: `taskfile: https://raw.githubusercontent.com/fndtnlabs/ci/v<version>/go.yml`.

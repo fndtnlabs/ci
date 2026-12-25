@@ -1,0 +1,22 @@
+A tag, a branch and an image tag can move to other code, in every workflow and however the line is
+written. An alias is the line it repeats, reported once.
+-- .github/workflows/publish.yml --
+jobs:
+  publish:
+    steps:
+      - uses: actions/checkout@v7
+      - name: Sign
+        uses: "example/sign@main" # v1.0.0
+      - {uses: &notify 'example/notify'}
+      - uses: docker://alpine:3.22
+  announce:
+    uses: example/shared/.github/workflows/announce.yml@v2
+  again:
+    steps:
+      - uses: *notify
+-- problems --
+.github/workflows/publish.yml:4: Pin `actions/checkout@v7` to a commit, `@<40 hex digits>`, with its version in a comment: a tag or a branch can move to other code.
+.github/workflows/publish.yml:6: Pin `example/sign@main` to a commit, `@<40 hex digits>`, with its version in a comment: a tag or a branch can move to other code.
+.github/workflows/publish.yml:7: Pin `example/notify` to a commit, `@<40 hex digits>`, with its version in a comment: a tag or a branch can move to other code.
+.github/workflows/publish.yml:8: Pin `docker://alpine:3.22` to the digest of its image, `@sha256:<64 hex digits>`, with its version in a comment: a tag or a branch can move to other code.
+.github/workflows/publish.yml:10: Pin `example/shared/.github/workflows/announce.yml@v2` to a commit, `@<40 hex digits>`, with its version in a comment: a tag or a branch can move to other code.

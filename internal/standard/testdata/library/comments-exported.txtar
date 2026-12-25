@@ -1,0 +1,18 @@
+What pkg.go.dev shows is documented.
+-- parse.go --
+package demo
+
+// The codes.
+const (
+	ErrA = "a" // ErrA is a.
+)
+
+// Reader reads.
+type Reader interface {
+	// Read reads.
+	Read()
+}
+
+// Read reads.
+func (n *Node) Read() {}
+-- problems --

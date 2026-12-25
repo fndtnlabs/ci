@@ -1,0 +1,4 @@
+A command is tested in the file named after it.
+-- command/dry-run_test.go --
+-- problems --
+command/dry-run.go:3: Test this command in dry-run_test.go.

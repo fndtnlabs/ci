@@ -1,0 +1,15 @@
+A path of go.mod that starts with ./ names one folder, not every folder of that name.
+-- go.mod --
+module github.com/fndtnlabs/demo
+
+go 1.26.0
+
+ignore ./editors
+-- tools/editors/parse.go --
+package demo
+
+func parse() {
+	// Skip it.
+}
+-- problems --
+tools/editors/parse.go:4: Remove this comment, or say it in a name: only a package clause and the exported names of a public package have one.

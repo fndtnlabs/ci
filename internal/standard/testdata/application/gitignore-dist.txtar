@@ -1,0 +1,6 @@
+An application builds into dist, which git leaves out.
+-- .gitignore --
+/.task/
+.DS_Store
+-- problems --
+.gitignore: Add the line `/dist/`.

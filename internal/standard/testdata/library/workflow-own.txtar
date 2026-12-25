@@ -1,0 +1,7 @@
+The jobs are the shared ones.
+-- .github/workflows/ci.yml --
+jobs:
+  test:
+    runs-on: ubuntu-latest
+-- problems --
+.github/workflows/ci.yml: Call the shared workflow at the tag of a release: `uses: fndtnlabs/ci/.github/workflows/go.yml@v<version>`.

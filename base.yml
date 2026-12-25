@@ -1,10 +1,15 @@
 version: "2"
+run:
+  allow-serial-runners: true
 linters:
   default: all
   disable:
+    - err113
     - exhaustruct
     - exhaustruct_v5
     - gomodguard
+    - noinlineerr
+    - wrapcheck
     - wsl
   settings:
     depguard:
@@ -16,6 +21,15 @@ linters:
           allow:
             - $gostd
             - github.com/google/go-cmp
+        internal:
+          list-mode: lax
+          files:
+            - "**/internal/**"
+          deny:
+            - pkg: github.com/fndtnlabs/cli$
+              desc: "internal holds what the tool does: return a value or an error and let the command package print it"
+            - pkg: golang.org/x/term
+              desc: "only the command package knows the terminal"
     dupl:
       threshold: 100
     embeddedstructfieldcheck:
@@ -24,12 +38,23 @@ linters:
       check-type-assertions: true
     errchkjson:
       report-no-exported: true
+    errorlint:
+      errorf: false
     exhaustive:
       check:
         - switch
         - mapliteral
     fatcontext:
       check-struct-pointers: true
+    forbidigo:
+      analyze-types: true
+      forbid:
+        - pattern: ^os\.(Args|Stdin|Stdout|Stderr|Exit|Getwd|Getenv|LookupEnv|Environ|ExpandEnv|UserHomeDir)$
+          msg: "take it from the cli.Call, so tests and fndtn can pass their own"
+        - pattern: ^exec\.(Command|CommandContext|LookPath)$
+          msg: "start a child with process.Runner, which interrupts it instead of killing it"
+        - pattern: ^fmt\.Print(|f|ln)$
+          msg: "write to the Stdout of the cli.Call"
     funlen:
       lines: -1
     gochecksumtype:
@@ -82,8 +107,6 @@ linters:
     nolintlint:
       require-explanation: true
       require-specific: true
-    nonamedreturns:
-      report-error-in-defer: true
     paralleltest:
       check-cleanup: true
     predeclared:
@@ -118,6 +141,7 @@ linters:
         - name: unhandled-error
           arguments:
             - ^\*?(strings\.Builder|bytes\.Buffer)\.Write(Byte|Rune|String)?$
+            - ^fmt\.Print(f|ln)?$
     staticcheck:
       checks:
         - all
@@ -139,7 +163,6 @@ linters:
       context-todo: true
     varnamelen:
       check-return: true
-      check-type-param: true
       ignore-type-assert-ok: true
       ignore-map-index-ok: true
       ignore-chan-recv-ok: true
@@ -147,8 +170,12 @@ linters:
         - w http.ResponseWriter
         - r *http.Request
         - wg sync.WaitGroup
-    wrapcheck:
-      report-internal-errors: true
+      ignore-names:
+        - i
+        - j
+        - "n"
+        - r
+        - w
   exclusions:
     generated: strict
     warn-unused: true
@@ -163,6 +190,23 @@ linters:
         linters:
           - revive
         text: "^exported: "
+      - path: _test\.go$
+        linters:
+          - goconst
+      - path: _test\.go$
+        linters:
+          - gochecknoglobals
+        text: "^update is a global variable"
+      - path: ^command/command\.go$
+        linters:
+          - gochecknoglobals
+        text: "^version is a global variable"
+      - source: '= sync\.OnceValues?\('
+        linters:
+          - gochecknoglobals
+      - path: ^(cmd|tools)/|_test\.go$
+        linters:
+          - forbidigo
 formatters:
   enable:
     - gci

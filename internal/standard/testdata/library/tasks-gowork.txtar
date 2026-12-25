@@ -1,0 +1,9 @@
+The shared tasks already turn the workspace off.
+-- Taskfile.yml --
+includes:
+  go:
+    taskfile: https://raw.githubusercontent.com/fndtnlabs/ci/v1.6.0/go.yml
+env:
+  GOWORK: 'off'
+-- problems --
+Taskfile.yml:5: Leave GOWORK out: the shared tasks turn the workspace off, and a shell that sets GOWORK turns it on.

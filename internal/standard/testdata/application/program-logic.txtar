@@ -1,0 +1,15 @@
+The program only runs the command, so fndtn can mount the same command.
+-- cmd/demo/main.go --
+package main
+
+import (
+	"os"
+)
+
+const failed = 2
+
+func main() {
+	os.Exit(cli.Main(command.New()))
+}
+-- problems --
+cmd/demo/main.go: Leave only `os.Exit(cli.Main(command.New()))` here and move the rest to command.

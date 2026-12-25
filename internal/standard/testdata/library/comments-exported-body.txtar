@@ -1,0 +1,22 @@
+pkg.go.dev shows the declaration of an exported function, not its body.
+-- parse.go --
+package demo
+
+// Count counts.
+func Count() int {
+	// n starts at zero.
+	var n int
+
+	return n
+}
+
+// Next returns the next one.
+var Next = func() int {
+	// step is one.
+	const step = 1
+
+	return step
+}
+-- problems --
+parse.go:5: Remove this comment, or say it in a name: only a package clause and the exported names of a public package have one.
+parse.go:13: Remove this comment, or say it in a name: only a package clause and the exported names of a public package have one.

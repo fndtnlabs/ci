@@ -1,0 +1,5 @@
+What a command does lives in internal, where the linter keeps the terminal out.
+-- command/lsp/lsp.go --
+package lsp
+-- problems --
+command/lsp/lsp.go: Move this package to internal: command holds one package, what people and agents see.

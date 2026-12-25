@@ -1,0 +1,5 @@
+The suite is one word, so its folder, its file and its test spell it the same.
+-- testdata/conformance/sass-spec/cases.json --
+{}
+-- problems --
+testdata/conformance/sass-spec: Give this suite a folder named with one lower-case word.

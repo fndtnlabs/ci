@@ -1,0 +1,7 @@
+A README has no badges.
+-- README.md --
+<div align="center">
+  <h1>demo</h1>
+  <a href="LICENSE"><img alt="MIT" src="https://shieldcn.dev/mit"></a>
+-- problems --
+README.md:3: Remove the badges: a README says in words what a reader needs.

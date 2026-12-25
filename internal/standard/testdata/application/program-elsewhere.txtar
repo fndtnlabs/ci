@@ -1,0 +1,16 @@
+A program under another name than the repository's still makes an application, not the repository
+of the shared files, whose program is cmd/standard.
+-- cmd/demo/main.go --
+-- cmd/other/main.go --
+package main
+
+func main() {}
+-- command/command.go --
+-- command/command_test.go --
+-- command/dry-run.go --
+-- command/dry-run_test.go --
+-- command/output.go --
+-- problems --
+cmd/demo/main.go: Add this file: every application has it.
+cmd/other/main.go: Move this file: cmd holds only cmd/demo/main.go, commands live in command and what a task runs in tools.
+command/command.go: Add this file: every application has it.

@@ -1,0 +1,8 @@
+A test that is named after nothing cannot be found from the code it tests.
+-- spans_internal_test.go --
+package demo
+-- spans_test.go --
+package demo_test
+-- problems --
+spans_internal_test.go: Name this test after a file beside it, or start its name with its kind: bench, conformance, divergences, example, export, fuzz, golden, invariants, norace, outline, race, scale, shape.
+spans_test.go: Name this test after a file beside it, or start its name with its kind: bench, conformance, divergences, example, export, fuzz, golden, invariants, norace, outline, race, scale, shape.

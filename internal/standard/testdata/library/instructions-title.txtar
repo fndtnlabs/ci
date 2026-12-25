@@ -1,0 +1,15 @@
+The title is the name of the repository.
+-- AGENTS.md --
+# Demo
+
+A library.
+
+## Commands
+
+- Finish only when `task ready` passes.
+
+## Testing
+
+- A fix starts with a test that fails without it.
+-- problems --
+AGENTS.md:1: Start with the title `# demo`.

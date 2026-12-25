@@ -1,0 +1,9 @@
+A program is tested on the toolchain in go.mod, which is the one that builds it.
+-- .github/workflows/ci.yml --
+jobs:
+  go:
+    uses: fndtnlabs/ci/.github/workflows/go.yml@v1.6.0
+    with:
+      library: true
+-- problems --
+.github/workflows/ci.yml: Leave `library: true` out: a program is tested on the Go release that builds it.

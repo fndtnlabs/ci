@@ -1,0 +1,7 @@
+The root holds the Markdown every repository has.
+-- CHANGELOG.md --
+# Changes
+-- NOTICE.md --
+# Notices
+-- problems --
+CHANGELOG.md: Move this text to AGENTS.md, README.md or NOTICE.md, the only Markdown of the root.

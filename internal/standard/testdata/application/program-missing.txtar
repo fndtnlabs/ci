@@ -1,0 +1,4 @@
+A repository with a command folder is an application, so it has the program that runs it.
+-- cmd/demo/main.go --
+-- problems --
+cmd/demo/main.go: Add this file: every application has it.

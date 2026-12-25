@@ -1,0 +1,105 @@
+An application with every file of the standard. The other cases of this folder change it.
+-- .gitattributes --
+.golangci.yml linguist-generated=true
+-- .github/workflows/ci.yml --
+jobs:
+  go:
+    uses: fndtnlabs/ci/.github/workflows/go.yml@v1.6.0
+-- .gitignore --
+/.task/
+.DS_Store
+/dist/
+-- .golangci.local.yml --
+linters: {}
+-- .golangci.yml --
+version: "2"
+-- AGENTS.md --
+# demo
+
+A library.
+
+## Commands
+
+- Finish only when `task ready` passes.
+
+## Testing
+
+- A fix starts with a test that fails without it.
+-- LICENSE --
+MIT License
+-- README.md --
+<div align="center">
+  <h1>demo</h1>
+</div>
+
+## Usage
+
+```sh
+## no heading
+```
+
+## License
+-- Taskfile.yml --
+includes:
+  go:
+    taskfile: https://raw.githubusercontent.com/fndtnlabs/ci/v1.6.0/go.yml
+-- cmd/demo/main.go --
+// Demo runs.
+package main
+
+import (
+	"os"
+)
+
+func main() {
+	os.Exit(cli.Main(command.New()))
+}
+-- command/command.go --
+// Package command declares demo.
+package command
+
+// New returns the command.
+func New() *cli.Command { return nil }
+-- command/command_test.go --
+package command_test
+-- command/dry-run.go --
+package command
+
+func newDryRun() *cli.Command { return nil }
+-- command/dry-run_test.go --
+package command_test
+-- command/output.go --
+package command
+
+func render() {}
+-- demo.go --
+// Package demo parses.
+package demo
+
+// A Tree is a tree.
+type Tree struct {
+	// Root is its top.
+	Root string
+}
+
+// Parse parses.
+func Parse() {}
+-- demo_internal_test.go --
+package demo
+-- demo_test.go --
+package demo_test
+-- example_test.go --
+package demo_test
+
+func Example() {
+	// Output: 1
+}
+-- go.mod --
+module github.com/fndtnlabs/demo
+
+go 1.27.0
+
+toolchain go1.27.5
+
+require github.com/fndtnlabs/cli v0.1.0
+-- problems --

@@ -1,0 +1,13 @@
+Only the repository that holds the shared files reads them from its own folder: a copy elsewhere
+misses every later release.
+-- .github/workflows/ci.yml --
+jobs:
+  go:
+    uses: ./.github/workflows/go.yml
+-- Taskfile.yml --
+includes:
+  go:
+    taskfile: ./go.yml
+-- problems --
+.github/workflows/ci.yml: Call the shared workflow at the tag of a release: `uses: fndtnlabs/ci/.github/workflows/go.yml@v<version>`.
+Taskfile.yml: Include the shared tasks of a release: `taskfile: https://raw.githubusercontent.com/fndtnlabs/ci/v<version>/go.yml`.

@@ -1,0 +1,14 @@
+A commit of a fndtn module says nothing about what changed; other owners choose their own versions.
+-- go.mod --
+module github.com/fndtnlabs/demo
+
+go 1.27.0
+
+toolchain go1.27.5
+
+require (
+	github.com/fndtnlabs/forma v0.0.0-20261217022506-9ad215b9bfb1
+	github.com/other/forma v0.0.0-20261217022506-9ad215b9bfb1
+)
+-- problems --
+go.mod:8: Pin github.com/fndtnlabs/forma by the tag of a release, not by a commit.

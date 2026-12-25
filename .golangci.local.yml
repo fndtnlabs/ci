@@ -1,0 +1,14 @@
+linters:
+  settings:
+    depguard:
+      rules:
+        modules:
+          allow:
+            - github.com/fndtnlabs/ci
+            - go.yaml.in/yaml/v4
+            - go/ast
+            - go/parser
+            - go/token
+            - go/types
+            - golang.org/x/mod
+            - golang.org/x/tools/txtar

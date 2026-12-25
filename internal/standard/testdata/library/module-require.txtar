@@ -1,0 +1,9 @@
+A library is code in the caller's module, so it brings no other module along.
+-- go.mod --
+module github.com/fndtnlabs/demo
+
+go 1.26.0
+
+require github.com/google/go-cmp v0.7.0
+-- problems --
+go.mod:5: Do without github.com/google/go-cmp: whoever imports a library takes over each module it requires.

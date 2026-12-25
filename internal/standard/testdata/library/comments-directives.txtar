@@ -1,0 +1,16 @@
+A directive is code: the compiler, a linter or go generate reads it.
+-- internal/data/data.go --
+//go:build darwin
+
+package data
+
+//go:embed a.txt
+var text string
+
+var x = 1 //nolint:gosec // The reason.
+-- internal/data/tables.go --
+// Package data holds tables.
+//
+//go:generate go run ./gen
+package data
+-- problems --

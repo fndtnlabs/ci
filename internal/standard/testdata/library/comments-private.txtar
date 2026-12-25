@@ -1,0 +1,19 @@
+A private name of a public package has no documentation, nor has a method of a private type.
+-- parse.go --
+package demo
+
+// state is where it is.
+type state struct{}
+
+// String prints it.
+func (s state) String() string { return "" }
+
+// Node is a node.
+type Node struct {
+	// next follows it.
+	next *Node
+}
+-- problems --
+parse.go:3: Remove this comment, or say it in a name: only a package clause and the exported names of a public package have one.
+parse.go:6: Remove this comment, or say it in a name: only a package clause and the exported names of a public package have one.
+parse.go:11: Remove this comment, or say it in a name: only a package clause and the exported names of a public package have one.

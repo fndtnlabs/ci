@@ -1,0 +1,16 @@
+An internal package has one line of documentation: its readers have the code open.
+-- internal/engine/engine.go --
+// Package engine runs the rules.
+//
+// It knows no language.
+package engine
+-- internal/engine/report.go --
+/*
+Package engine runs the rules.
+
+It knows no language.
+*/
+package engine
+-- problems --
+internal/engine/engine.go:1: Say in one line what this package provides: only this repository reads it.
+internal/engine/report.go:1: Say in one line what this package provides: only this repository reads it.

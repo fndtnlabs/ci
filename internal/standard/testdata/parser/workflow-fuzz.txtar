@@ -1,0 +1,9 @@
+Hostile input is the daily work of a parser, so CI fuzzes it.
+-- .github/workflows/ci.yml --
+jobs:
+  go:
+    uses: fndtnlabs/ci/.github/workflows/go.yml@v1.6.0
+    with:
+      library: true
+-- problems --
+.github/workflows/ci.yml: Pass the fuzz targets to the shared workflow, which runs them weekly: `fuzz: '[{"package": ".", "target": "FuzzParse"}]'`.

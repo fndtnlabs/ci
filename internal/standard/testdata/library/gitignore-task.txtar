@@ -1,0 +1,6 @@
+Task writes into .task at the root.
+-- .gitignore --
+.task/
+.DS_Store
+-- problems --
+.gitignore: Add the line `/.task/`.

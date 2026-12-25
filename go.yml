@@ -2,6 +2,10 @@ version: '3'
 
 vars:
   BASE: '{{.TASKFILE | trimSuffix "go.yml"}}base.yml'
+  STANDARD: 'github.com/fndtnlabs/ci/cmd/standard@{{.TASKFILE | dir | base}}'
+
+env:
+  GOWORK: 'off'
 
 tasks:
   lint-config:
@@ -17,14 +21,27 @@ tasks:
     cmds:
       - golangci-lint fmt ./...
 
+  standard:
+    cmds:
+      - go run {{.STANDARD}}
+
   lint:
     deps: [lint-config]
     cmds:
       - golangci-lint run ./...
+      - task: standard
 
   test:
     cmds:
       - go test -race ./...
+
+  fuzz:
+    vars:
+      PACKAGE: '{{.PACKAGE | default "."}}'
+      TARGET: '{{.TARGET | default "FuzzParse"}}'
+      TIME: '{{.TIME | default "10m"}}'
+    cmds:
+      - go test -run '^$' -fuzz '^{{.TARGET}}$' -fuzztime {{.TIME}} {{.PACKAGE}}
 
   ready:
     cmds:

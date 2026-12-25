@@ -1,0 +1,26 @@
+The go command reads neither testdata nor names that start with a dot or an underscore.
+-- .cache/parse.go --
+package demo
+
+func parse() {
+	// Skip it.
+}
+-- _old/parse.go --
+package demo
+
+func parse() {
+	// Skip it.
+}
+-- _parse.go --
+package demo
+
+func parse() {
+	// Skip it.
+}
+-- testdata/parse.go --
+package demo
+
+func parse() {
+	// Skip it.
+}
+-- problems --

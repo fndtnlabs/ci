@@ -1,0 +1,7 @@
+The workflow names the same tag as the Taskfile, so one search finds both.
+-- .github/workflows/ci.yml --
+jobs:
+  go:
+    uses: fndtnlabs/ci/.github/workflows/go.yml@2a646d6 # v1.6.0
+-- problems --
+.github/workflows/ci.yml:3: The workflow calls 2a646d6 and Taskfile.yml includes v1.6.0: name the same release in both.

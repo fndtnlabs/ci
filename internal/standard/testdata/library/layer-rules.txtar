@@ -1,0 +1,19 @@
+Each layer denies the whole internal folder and allows by name.
+-- .golangci.local.yml --
+linters:
+  settings:
+    depguard:
+      rules:
+        engine:
+          files: ["**/internal/engine/**"]
+          deny:
+            - pkg: github.com/fndtnlabs/demo/internal
+        report:
+          files: ["**/internal/report/**"]
+          deny:
+            - pkg: github.com/fndtnlabs/demo/internal
+-- internal/engine/engine.go --
+package engine
+-- internal/report/report.go --
+package report
+-- problems --

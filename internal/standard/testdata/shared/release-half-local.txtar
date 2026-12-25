@@ -1,0 +1,8 @@
+The repository that holds the shared files names both of them locally, or its gate mixes two
+versions of them.
+-- .github/workflows/ci.yml --
+jobs:
+  go:
+    uses: fndtnlabs/ci/.github/workflows/go.yml@v1.6.0
+-- problems --
+.github/workflows/ci.yml:3: The workflow calls v1.6.0 and Taskfile.yml includes the local go.yml: name the same release in both.

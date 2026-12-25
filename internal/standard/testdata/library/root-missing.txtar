@@ -1,0 +1,4 @@
+Every repository has the same root files.
+-- .github/workflows/ci.yml --
+-- problems --
+.github/workflows/ci.yml: Add this file: every repository has it.

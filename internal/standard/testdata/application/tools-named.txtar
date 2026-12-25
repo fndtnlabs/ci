@@ -1,0 +1,24 @@
+The task that runs a program has the name of its folder; what the program is made of needs none.
+-- Taskfile.yml --
+includes:
+  go:
+    taskfile: https://raw.githubusercontent.com/fndtnlabs/ci/v1.6.0/go.yml
+tasks:
+  pack:
+    cmds:
+      - go run ./tools/pack
+  ucd: go run ./tools/ucd
+-- tools/pack/archive/archive.go --
+// Package archive writes archives.
+package archive
+-- tools/pack/main.go --
+// Pack packs.
+package main
+
+func main() {}
+-- tools/ucd/main.go --
+// Ucd writes a table.
+package main
+
+func main() {}
+-- problems --

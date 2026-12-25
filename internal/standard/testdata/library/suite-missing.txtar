@@ -1,0 +1,5 @@
+A conformance test names the folder it reads.
+-- conformance_sassspec_test.go --
+package demo_test
+-- problems --
+conformance_sassspec_test.go: Name this test after its suite, a folder of testdata/conformance: conformance_<suite>_test.go.

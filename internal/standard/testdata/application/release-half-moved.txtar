@@ -1,0 +1,7 @@
+A move to another release that forgot the workflow runs two sets of tools.
+-- .github/workflows/ci.yml --
+jobs:
+  go:
+    uses: fndtnlabs/ci/.github/workflows/go.yml@v1.5.0
+-- problems --
+.github/workflows/ci.yml:3: The workflow calls v1.5.0 and Taskfile.yml includes v1.6.0: name the same release in both.

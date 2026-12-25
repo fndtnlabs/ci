@@ -1,0 +1,10 @@
+A test that crosses files starts with its kind.
+-- internal/bench/norace_test.go --
+package bench_test
+-- internal/bench/outline_test.go --
+package bench_test
+-- invariants_spans_test.go --
+package demo_test
+-- scale_test.go --
+package demo_test
+-- problems --

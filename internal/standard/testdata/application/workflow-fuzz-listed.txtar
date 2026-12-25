@@ -1,0 +1,21 @@
+The workflow reads JSON, so any spelling of it lists the targets.
+-- .github/workflows/ci.yml --
+jobs:
+  go:
+    uses: fndtnlabs/ci/.github/workflows/go.yml@v1.6.0
+    with:
+      fuzz: >-
+        [
+          {"package":"./internal/scan","target":"FuzzScan"},
+          {
+            "target": "FuzzEscapes",
+            "package": "./internal/scan"
+          }
+        ]
+-- internal/scan/fuzz_test.go --
+package scan_test
+
+func FuzzScan(f *testing.F) {}
+
+func FuzzEscapes(f *testing.F) {}
+-- problems --

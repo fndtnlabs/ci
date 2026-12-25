@@ -1,0 +1,8 @@
+A repository with a program of its own name is an application, so it declares its commands in command.
+-- command/command.go --
+-- command/command_test.go --
+-- command/dry-run.go --
+-- command/dry-run_test.go --
+-- command/output.go --
+-- problems --
+command/command.go: Add this file: every application has it.

@@ -1,0 +1,11 @@
+Whoever sees the suite in a report runs its test by that name.
+-- conformance_sassspec_test.go --
+package demo_test
+
+func TestConformance(t *testing.T) {}
+
+func TestSassSpec(t *testing.T) {}
+-- testdata/conformance/sassspec/cases.json --
+{}
+-- problems --
+conformance_sassspec_test.go: Name the test of this suite `TestConformance<Suite>`, with any capitals: its folder, its file and its test have one name.

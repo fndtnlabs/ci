@@ -1,0 +1,17 @@
+A suite lies beside the code it judges, and its test may write the name in capitals. What its
+scripts install is no suite, and what several suites share is in the test named after the kind alone.
+-- syntax/conformance_html5lib_test.go --
+package syntax_test
+
+func TestConformanceHTML5Lib(t *testing.T) {}
+-- syntax/conformance_test.go --
+package syntax_test
+-- syntax/syntax.go --
+package syntax
+-- syntax/testdata/conformance/html5lib/cases.json --
+{}
+-- syntax/testdata/conformance/node_modules/a/case.json --
+{}
+-- syntax/testdata/conformance/package.json --
+{}
+-- problems --

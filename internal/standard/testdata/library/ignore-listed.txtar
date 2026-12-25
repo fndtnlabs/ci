@@ -1,0 +1,23 @@
+The folders that go.mod ignores hold no code of the module.
+-- editors/parse.go --
+package demo
+
+func parse() {
+	// Skip it.
+}
+-- go.mod --
+module github.com/fndtnlabs/demo
+
+go 1.26.0
+
+ignore (
+	./editors
+	node_modules
+)
+-- tools/node_modules/a/parse.go --
+package demo
+
+func parse() {
+	// Skip it.
+}
+-- problems --

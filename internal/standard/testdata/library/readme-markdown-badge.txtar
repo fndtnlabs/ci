@@ -1,0 +1,9 @@
+A README has no badges, in Markdown either.
+-- README.md --
+<div align="center">
+  <h1>demo</h1>
+</div>
+
+[![ci](https://github.com/o/r/actions/badge.svg)](ci)
+-- problems --
+README.md:5: Remove the badges: a README says in words what a reader needs.

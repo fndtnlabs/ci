@@ -1,0 +1,13 @@
+command is importable because fndtn mounts it; every name but New stays private.
+-- command/output.go --
+package command
+
+import "io"
+
+type Env struct{ io.Writer }
+
+type page struct{}
+
+func (p *page) String() string { return "" }
+-- problems --
+command/output.go:5: Start this name with a small letter, or move it to internal: command exports only `New`.

@@ -1,0 +1,16 @@
+Whoever reads the name of a task looks for its program in the folder of that name.
+-- Taskfile.yml --
+includes:
+  go:
+    taskfile: https://raw.githubusercontent.com/fndtnlabs/ci/v1.6.0/go.yml
+tasks:
+  ucd:
+    cmds:
+      - go run ./tools/ucdgen
+-- tools/ucdgen/main.go --
+// Ucdgen writes a table.
+package main
+
+func main() {}
+-- problems --
+tools/ucdgen/main.go: Name this folder after the task of Taskfile.yml that runs it: there is no task `ucdgen`.

@@ -1,0 +1,5 @@
+A file that ends early differs where it ends.
+-- golden_test.go --
+package demo_test
+-- problems --
+golden_test.go:2: Take the text in internal/standard/parser of ci, or change it there first: every parser has this file, the same but for the parser's name.

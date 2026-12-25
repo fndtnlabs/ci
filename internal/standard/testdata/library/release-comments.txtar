@@ -1,0 +1,12 @@
+A comment after a value leaves the value as it is.
+-- .github/workflows/ci.yml --
+jobs:
+  go:
+    uses: fndtnlabs/ci/.github/workflows/go.yml@v1.6.0 # the release of the Taskfile
+    with:
+      library: true # it works on two Go releases
+-- Taskfile.yml --
+includes:
+  go:
+    taskfile: https://raw.githubusercontent.com/fndtnlabs/ci/v1.6.0/go.yml # the release of the workflow
+-- problems --

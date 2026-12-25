@@ -1,0 +1,7 @@
+One form of the go line, the one go mod init writes.
+-- go.mod --
+module github.com/fndtnlabs/demo
+
+go 1.27
+-- problems --
+go.mod: A library says `go 1.26.0`, or `go 1.27.0` when it needs an API of that release.

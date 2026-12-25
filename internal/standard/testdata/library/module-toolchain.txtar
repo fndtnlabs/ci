@@ -1,0 +1,9 @@
+setup-go reads the toolchain line before the go line.
+-- go.mod --
+module github.com/fndtnlabs/demo
+
+go 1.26.0
+
+toolchain go1.27.5
+-- problems --
+go.mod:5: Remove the `toolchain` line: CI would test a library on it and not on its `go` line.

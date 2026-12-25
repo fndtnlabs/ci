@@ -1,0 +1,6 @@
+A library that needs an API of the current release says so.
+-- go.mod --
+module github.com/fndtnlabs/demo
+
+go 1.27.0
+-- problems --

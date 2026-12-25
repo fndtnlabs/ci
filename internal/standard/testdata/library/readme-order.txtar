@@ -1,0 +1,11 @@
+The sections of a README come in one order.
+-- README.md --
+<div align="center">
+  <h1>demo</h1>
+</div>
+
+## License
+
+## Usage
+-- problems --
+README.md:7: Move `Usage`: the sections are, in this order, Getting Started, Usage, Options, Development, Documentation, License.

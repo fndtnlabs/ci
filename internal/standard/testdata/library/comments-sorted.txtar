@@ -1,0 +1,15 @@
+The problems come by file, then by line.
+-- a.go --
+package demo
+
+// First.
+-- b.go --
+package demo
+
+// Second.
+
+// Third.
+-- problems --
+a.go:3: Remove this comment, or say it in a name: only a package clause and the exported names of a public package have one.
+b.go:3: Remove this comment, or say it in a name: only a package clause and the exported names of a public package have one.
+b.go:5: Remove this comment, or say it in a name: only a package clause and the exported names of a public package have one.

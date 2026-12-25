@@ -1,0 +1,17 @@
+A comment in the workflow lists nothing, and a job of the repository is no input of the shared one.
+-- .github/workflows/ci.yml --
+jobs:
+  go:
+    uses: fndtnlabs/ci/.github/workflows/go.yml@v1.6.0
+    with:
+      # {"package": "./internal/scan", "target": "FuzzScan"} takes too long
+      fuzz: '[]'
+  fuzz: # {"package": "./internal/scan", "target": "FuzzScan"}
+    steps:
+      - run: go test -fuzz FuzzScan ./internal/scan
+-- internal/scan/fuzz_test.go --
+package scan_test
+
+func FuzzScan(f *testing.F) {}
+-- problems --
+.github/workflows/ci.yml:6: List this target in `fuzz`, or the weekly run leaves it out: `{"package": "./internal/scan", "target": "FuzzScan"}`.

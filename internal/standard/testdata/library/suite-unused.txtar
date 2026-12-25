@@ -1,0 +1,5 @@
+A suite that no test runs proves nothing.
+-- testdata/conformance/sassspec/cases.json --
+{}
+-- problems --
+testdata/conformance/sassspec: Run this suite in conformance_sassspec_test.go.

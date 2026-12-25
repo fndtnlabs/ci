@@ -1,0 +1,9 @@
+A command is found by its name, so each has its own file.
+-- command/dry-run.go --
+package command
+
+func newDryRun() *cli.Command { return nil }
+
+func newDoctor() *cli.Command { return nil }
+-- problems --
+command/dry-run.go:5: Move `newDoctor` to a file named after its command: one file declares one command.

@@ -1,0 +1,16 @@
+An agent reads first what ends its work.
+-- AGENTS.md --
+# demo
+
+A library.
+
+## Commands
+
+- Run `task fmt`.
+- Finish only when `task ready` passes.
+
+## Testing
+
+- A fix starts with a test that fails without it.
+-- problems --
+AGENTS.md:5: Start Commands with this rule: - Finish only when `task ready` passes.

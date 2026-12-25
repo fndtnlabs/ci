@@ -1,0 +1,22 @@
+Nobody reads the documentation of internal and main packages on pkg.go.dev, so a comment there is not one.
+-- internal/engine/engine.go --
+// Package engine runs.
+package engine
+
+// Run runs.
+func Run() {}
+-- Taskfile.yml --
+includes:
+  go:
+    taskfile: https://raw.githubusercontent.com/fndtnlabs/ci/v1.6.0/go.yml
+tasks:
+  pack: go run ./tools/pack
+-- tools/pack/main.go --
+// Pack packs.
+package main
+
+// Run runs.
+func Run() {}
+-- problems --
+internal/engine/engine.go:4: Remove this comment, or say it in a name: only a package clause and the exported names of a public package have one.
+tools/pack/main.go:4: Remove this comment, or say it in a name: only a package clause and the exported names of a public package have one.

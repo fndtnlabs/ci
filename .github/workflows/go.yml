@@ -1,0 +1,124 @@
+name: go
+
+on:
+  workflow_call:
+    inputs:
+      library:
+        description: Test on the current Go release too, besides the one in go.mod.
+        type: boolean
+        default: false
+      fuzz:
+        description: JSON list of the package and target pairs the weekly run fuzzes.
+        type: string
+        default: '[]'
+    secrets:
+      token:
+        description: Token that reads the private modules go.mod requires.
+
+permissions:
+  contents: read
+
+env:
+  GOPRIVATE: ${{ secrets.token && 'github.com/fndtnlabs/*' || '' }}
+
+jobs:
+  test:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go: ${{ fromJSON(inputs.library && '["", "1.27"]' || '[""]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: env.GOPRIVATE != ''
+        run: git config --global url."https://x-access-token:$TOKEN@github.com/".insteadOf https://github.com/
+        env:
+          TOKEN: ${{ secrets.token }}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+          go-version-file: ${{ !matrix.go && 'go.mod' || '' }}
+      - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
+        with:
+          version: 3.55.0
+      - run: task test
+
+  lint:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: env.GOPRIVATE != ''
+        run: git config --global url."https://x-access-token:$TOKEN@github.com/".insteadOf https://github.com/
+        env:
+          TOKEN: ${{ secrets.token }}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ inputs.library && '1.27' || '' }}
+          go-version-file: ${{ !inputs.library && 'go.mod' || '' }}
+          cache: false
+      - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
+        with:
+          version: 3.55.0
+      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        with:
+          version: v2.15.0
+      - run: go mod tidy -diff
+      - run: task standard
+      - run: task lint-config
+      - run: git add --all && git diff --cached --exit-code --stat
+
+  vuln:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: env.GOPRIVATE != ''
+        run: git config --global url."https://x-access-token:$TOKEN@github.com/".insteadOf https://github.com/
+        env:
+          TOKEN: ${{ secrets.token }}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ inputs.library && '1.27' || '' }}
+          go-version-file: ${{ !inputs.library && 'go.mod' || '' }}
+          cache: false
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+
+  fuzz:
+    if: inputs.fuzz != '[]' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.fuzz) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: env.GOPRIVATE != ''
+        run: git config --global url."https://x-access-token:$TOKEN@github.com/".insteadOf https://github.com/
+        env:
+          TOKEN: ${{ secrets.token }}
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ inputs.library && '1.27' || '' }}
+          go-version-file: ${{ !inputs.library && 'go.mod' || '' }}
+          cache: false
+      - uses: go-task/setup-task@a00fbb05ce67b35648be3c78cbc9fd85354c757e # v2.2.0
+        with:
+          version: 3.55.0
+      - run: task fuzz
+        env:
+          PACKAGE: ${{ matrix.package }}
+          TARGET: ${{ matrix.target }}
+          TIME: 5m
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.target }}
+          path: ${{ matrix.package }}/testdata/fuzz

@@ -1,0 +1,76 @@
+A parser is a library with a dialect.go. The test adds the three files every parser shares.
+-- .gitattributes --
+.golangci.yml linguist-generated=true
+-- .github/workflows/ci.yml --
+jobs:
+  go:
+    uses: fndtnlabs/ci/.github/workflows/go.yml@v1.6.0
+    with:
+      library: true
+      fuzz: '[{"package": ".", "target": "FuzzParse"}]'
+-- .gitignore --
+/.task/
+.DS_Store
+-- .golangci.local.yml --
+linters: {}
+-- .golangci.yml --
+version: "2"
+-- AGENTS.md --
+# demo
+
+A library.
+
+## Commands
+
+- Finish only when `task ready` passes.
+
+## Testing
+
+- A fix starts with a test that fails without it.
+-- LICENSE --
+MIT License
+-- README.md --
+<div align="center">
+  <h1>demo</h1>
+</div>
+
+## Usage
+
+```sh
+## no heading
+```
+
+## License
+-- Taskfile.yml --
+includes:
+  go:
+    taskfile: https://raw.githubusercontent.com/fndtnlabs/ci/v1.6.0/go.yml
+-- demo.go --
+// Package demo parses.
+package demo
+
+// A Tree is a tree.
+type Tree struct {
+	// Root is its top.
+	Root string
+}
+
+// Parse parses.
+func Parse() {}
+-- demo_internal_test.go --
+package demo
+-- demo_test.go --
+package demo_test
+-- dialect.go --
+package demo
+-- example_test.go --
+package demo_test
+
+func Example() {
+	// Output: 1
+}
+-- go.mod --
+module github.com/fndtnlabs/demo
+
+go 1.26.0
+-- problems --

@@ -1,0 +1,20 @@
+A rule for other files does not guard the layer.
+-- .golangci.local.yml --
+linters:
+  settings:
+    depguard:
+      rules:
+        engine:
+          files: ["**/internal/engine/**"]
+          deny:
+            - pkg: github.com/fndtnlabs/demo/internal
+        report:
+          files: ["**/report/**"]
+          deny:
+            - pkg: github.com/fndtnlabs/demo/internal
+-- internal/engine/engine.go --
+package engine
+-- internal/report/report.go --
+package report
+-- problems --
+.golangci.local.yml: Add a depguard rule `report` for the files `**/internal/report/**` that denies `github.com/fndtnlabs/demo/internal` and allows the folder and what it may import.

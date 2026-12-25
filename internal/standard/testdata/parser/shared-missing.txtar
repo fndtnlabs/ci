@@ -1,0 +1,4 @@
+Every parser runs the three shared tests.
+-- golden_test.go --
+-- problems --
+golden_test.go: Add this file, which every parser has: copy it from internal/standard/parser of ci and put the parser's name in place of `forma`.

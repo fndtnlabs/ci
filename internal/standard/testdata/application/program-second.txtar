@@ -1,0 +1,5 @@
+An application has one program; what a task runs lives in tools.
+-- cmd/pack/main.go --
+package main
+-- problems --
+cmd/pack/main.go: Move this file: cmd holds only cmd/demo/main.go, commands live in command and what a task runs in tools.

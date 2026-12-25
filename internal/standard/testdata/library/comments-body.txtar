@@ -1,0 +1,9 @@
+Intent goes into names.
+-- parse.go --
+package demo
+
+func parse() {
+	// Skip it.
+}
+-- problems --
+parse.go:4: Remove this comment, or say it in a name: only a package clause and the exported names of a public package have one.

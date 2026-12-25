@@ -1,0 +1,16 @@
+A commit or the digest of an image never moves. What the repository holds itself needs no pin, the
+shared workflow has its own check, and a comment or a script uses nothing.
+-- .github/workflows/publish.yml --
+jobs:
+  publish:
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+      - uses: docker://alpine@sha256:a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4
+      - uses: ./.github/actions/sign
+      # - uses: actions/setup-node@v7
+      - run: |
+          uses: actions/setup-node@v7
+  go:
+    uses: 'fndtnlabs/ci/.github/workflows/go.yml@v1.6.0'
+-- problems --

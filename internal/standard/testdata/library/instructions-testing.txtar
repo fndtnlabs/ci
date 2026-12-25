@@ -1,0 +1,15 @@
+A repository with tests says how a fix starts.
+-- AGENTS.md --
+# demo
+
+A library.
+
+## Commands
+
+- Finish only when `task ready` passes.
+
+## Conventions
+
+- A fix starts with a test that fails without it.
+-- problems --
+AGENTS.md: Add the section Testing, which starts with this rule: - A fix starts with a test that fails without it.

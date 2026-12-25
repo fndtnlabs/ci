@@ -1,0 +1,9 @@
+Whoever writes a fuzz test wants it run, in a program as in a parser.
+-- internal/scan/fuzz_test.go --
+package scan_test
+
+func FuzzScan(f *testing.F) {}
+
+func FuzzEscapes(f *testing.F) {}
+-- problems --
+.github/workflows/ci.yml: Pass the fuzz targets to the shared workflow, which runs them weekly: `fuzz: '[{"package": "./internal/scan", "target": "FuzzScan"}, {"package": "./internal/scan", "target": "FuzzEscapes"}]'`.
